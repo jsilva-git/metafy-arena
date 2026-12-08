@@ -1,16 +1,12 @@
-/* ==========================================================================
-   Metafy · Arena (tela inicial)
-   Arquivo de entrada do Tailwind CSS. O build gera dist/css/styles.css.
-   ========================================================================== */
+/* Metafy - tela Arena
+   Entrada do Tailwind. O build gera dist/css/styles.css (npm run build). */
 
 @import "tailwindcss";
 
-/* Onde o Tailwind procura as classes usadas */
+/* Pasta onde o Tailwind procura as classes usadas no HTML */
 @source "../dist";
 
-/* --------------------------------------------------------------------------
-   Fontes locais (funcionam sem internet)
-   -------------------------------------------------------------------------- */
+/* Fontes locais (funcionam sem internet) */
 @font-face {
   font-family: "Bricolage Grotesque";
   font-weight: 700;
@@ -48,10 +44,7 @@
   src: url("../fonts/atkinson-hyperlegible-mono-latin-700-normal.woff2") format("woff2");
 }
 
-/* --------------------------------------------------------------------------
-   Identidade visual (tokens do Figma "Metafy")
-   Cada variável vira classe: bg-papel, text-tinta, font-titulo, shadow-duro...
-   -------------------------------------------------------------------------- */
+/* Identidade visual do Figma. Cada variável vira classe: bg-papel, text-tinta, font-titulo... */
 @theme {
   --color-papel: #f4efe4;
   --color-cartao: #fffdf8;
@@ -71,9 +64,7 @@
   --shadow-duro-sm: 3px 3px 0 0 var(--color-tinta);
 }
 
-/* --------------------------------------------------------------------------
-   Base
-   -------------------------------------------------------------------------- */
+/* Base */
 @layer base {
   body {
     @apply bg-papel font-corpo text-tinta antialiased;
@@ -84,9 +75,7 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Componentes reutilizados na tela
-   -------------------------------------------------------------------------- */
+/* Componentes reutilizados na tela */
 @layer components {
   /* Títulos */
   .titulo-1 {
@@ -132,7 +121,7 @@
     @apply flex flex-1 flex-col items-center gap-1 rounded-[10px] py-2 text-xs leading-4;
   }
 
-  /* Menu fixo no rodapé (celular e tablet), respeitando a área segura do iPhone */
+  /* Menu fixo no rodapé (celular e tablet), com espaço para a barra do iPhone */
   .menu-inferior {
     @apply fixed inset-x-0 bottom-0 z-10 border-t-2 border-tinta bg-papel px-2 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))];
   }
