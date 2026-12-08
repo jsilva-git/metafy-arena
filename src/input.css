@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Metafy · Arena (tela inicial)
+   Arquivo de entrada do Tailwind CSS. O build gera dist/css/styles.css.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* Onde o Tailwind procura as classes usadas */
+@source "../dist";
+
+/* --------------------------------------------------------------------------
+   Fontes locais (funcionam sem internet)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-mono-latin-700-normal.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   Identidade visual (tokens do Figma "Metafy")
+   Cada variável vira classe: bg-papel, text-tinta, font-titulo, shadow-duro...
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-papel: #f4efe4;
+  --color-cartao: #fffdf8;
+  --color-linha: #e3dccb;
+  --color-tinta: #1c1b19;
+  --color-tinta-suave: #5e584d;
+  --color-ouro: #f2b42c;
+  --color-jade: #0b7a5a;
+  --color-jade-escuro: #08664b;
+  --color-vinho: #8e2a45;
+
+  --font-titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-corpo: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-numero: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+  --shadow-duro: 4px 4px 0 0 var(--color-tinta);
+  --shadow-duro-sm: 3px 3px 0 0 var(--color-tinta);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  body {
+    @apply bg-papel font-corpo text-tinta antialiased;
+  }
+
+  a:focus-visible {
+    @apply outline-3 outline-offset-2 outline-ouro;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Componentes reutilizados na tela
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Títulos */
+  .titulo-1 {
+    @apply font-titulo text-[26px] leading-8 font-extrabold tracking-[-0.01em] sm:text-[32px] sm:leading-[38px];
+  }
+  .titulo-2 {
+    @apply font-titulo text-[22px] leading-7 font-bold tracking-[-0.005em];
+  }
+
+  /* Cartões com borda grossa */
+  .cartao {
+    @apply rounded-[14px] border-2 border-tinta bg-cartao;
+  }
+
+  /* Botões */
+  .botao-primario,
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-[22px] py-[13px] leading-6 font-bold whitespace-nowrap transition;
+  }
+  .botao-primario {
+    @apply border-2 border-tinta bg-jade text-white shadow-duro-sm hover:bg-jade-escuro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+  .botao-secundario {
+    @apply text-tinta hover:bg-linha;
+  }
+
+  /* Barra de vida dos bosses */
+  .barra-vida {
+    @apply w-full overflow-hidden rounded-md border-2 border-tinta bg-linha;
+  }
+  .barra-vida-preenchida {
+    @apply h-full bg-vinho;
+  }
+
+  /* Itens da navegação */
+  .nav-item {
+    @apply flex items-center gap-3 rounded-[10px] px-[14px] py-[11px] leading-6 transition hover:bg-linha;
+  }
+  .nav-item-ativo {
+    @apply bg-tinta font-bold text-papel hover:bg-tinta;
+  }
+  .nav-mobile-item {
+    @apply flex flex-1 flex-col items-center gap-1 rounded-[10px] py-2 text-xs leading-4;
+  }
+
+  /* Menu fixo no rodapé (celular e tablet), respeitando a área segura do iPhone */
+  .menu-inferior {
+    @apply fixed inset-x-0 bottom-0 z-10 border-t-2 border-tinta bg-papel px-2 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))];
+  }
+
+  /* Jogador: avatar e barra de XP */
+  .avatar {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-tinta bg-ouro font-bold;
+  }
+  .barra-xp {
+    @apply overflow-hidden rounded-[5px] border-[1.5px] border-tinta bg-linha;
+  }
+
+  /* Selo de fase do boss */
+  .selo {
+    @apply inline-flex items-center gap-1.5 rounded-md border-2 border-tinta bg-ouro px-2.5 py-1 text-[13px] leading-4 font-bold;
+  }
+
+  /* Valores em destaque do resumo */
+  .numero-destaque {
+    @apply font-numero text-[22px] leading-7 font-bold tracking-[-0.01em] sm:text-2xl;
+  }
+
+  /* Cartão clicável dos outros bosses */
+  .cartao-boss {
+    @apply flex items-center rounded-[14px] border-2 border-tinta bg-cartao gap-4 px-5 py-4 transition hover:-translate-y-0.5 hover:shadow-duro-sm;
+  }
+
+  /* Tabela "Últimos golpes" */
+  .golpe {
+    @apply border-t-2 border-linha;
+  }
+  .golpe-data {
+    @apply w-14 py-3.5 pl-5 font-numero text-[13px] leading-4 whitespace-nowrap text-tinta-suave sm:w-20 sm:pl-6;
+  }
+  .golpe-boss {
+    @apply px-3 py-3.5 leading-6 sm:px-4;
+  }
+  .golpe-valor {
+    @apply py-3.5 pr-5 text-right font-numero leading-5 font-bold whitespace-nowrap text-vinho sm:pr-6;
+  }
+}

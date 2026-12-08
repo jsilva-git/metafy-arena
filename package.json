@@ -1,0 +1,21 @@
+{
+  "name": "metafy-arena",
+  "version": "1.0.0",
+  "description": "Metafy (Projeto Fintech FIAP) - tela Arena em HTML + Tailwind CSS",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch",
+    "build:final": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css"
+  },
+  "keywords": [],
+  "author": "Jean Carlo Fernandes da Silva",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.1"
+  }
+}

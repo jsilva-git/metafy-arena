@@ -1,0 +1,10 @@
+# Dependências (recriadas com npm install)
+node_modules/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de entrega (não vão para o repositório)
+*.zip
