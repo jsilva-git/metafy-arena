@@ -4,7 +4,7 @@ Tela inicial (Arena) do **Metafy**, o projeto Fintech da FIAP: um app de control
 
 Atividade da Fase 4 (HTML, CSS e Tailwind CSS), recriada a partir das telas desenhadas no Figma na Fase 2.
 
-**Aluno:** Jean Carlo Fernandes da Silva · RM 574345 · Turma 1TDSOU
+**Aluno:** Jean Carlo Fernandes da Silva · Turma 1TDSOU
 
 **Site no ar:** https://jsilva-git.github.io/metafy-arena/
 
