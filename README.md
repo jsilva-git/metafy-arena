@@ -6,11 +6,15 @@ Atividade da Fase 4 (HTML, CSS e Tailwind CSS), recriada a partir das telas dese
 
 **Aluno:** Jean Carlo Fernandes da Silva · RM 574345 · Turma 1TDSOU
 
+**Site no ar:** https://jsilva-git.github.io/metafy-arena/
+
+![Tela Arena do Metafy no desktop e no celular](docs/preview.png)
+
 ## Como abrir
 
-Abra o arquivo **`dist/index.html`** direto no navegador (duplo clique). Também dá para abrir o `index.html` da raiz, que redireciona para ele.
+Pelo navegador, no link acima, ou localmente: abra o arquivo **`dist/index.html`** com duplo clique. Também dá para abrir o `index.html` da raiz, que redireciona para ele.
 
-Não precisa de internet, Node.js nem servidor: o CSS já está gerado em `dist/css/styles.css` e as fontes e imagens estão dentro do projeto.
+Localmente, não precisa de internet, Node.js nem servidor: o CSS já está gerado em `dist/css/styles.css` e as fontes e imagens estão dentro do projeto.
 
 ## Estrutura
 
@@ -23,6 +27,8 @@ metafy-arena/
 │   └── fonts/             # Bricolage Grotesque e Atkinson Hyperlegible (woff2)
 ├── src/
 │   └── input.css          # entrada do Tailwind: @import, fontes, cores e componentes
+├── docs/
+│   └── preview.png        # imagem da tela usada neste README
 ├── index.html             # atalho que redireciona para dist/index.html
 ├── package.json           # scripts de build
 └── README.md
